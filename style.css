@@ -54,3 +54,10 @@ footer a{color:var(--text)}
 .doc p,.doc li{color:#CFC8BA;font-size:16px;margin-bottom:10px}
 .doc ul{padding-left:22px}
 @media(max-width:860px){.hero .wrap,.who{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr}.photo{aspect-ratio:4/3}section{padding:48px 0}.hero{padding-bottom:48px}.lead{font-size:17px}.row{flex-direction:column}.wl button{padding:15px 24px}}
+.faq{max-width:760px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--accent);font-weight:800}
+.faq details[open] summary:after{content:"\2212"}
+.faq p{color:var(--muted);margin-top:12px;font-size:15px}
