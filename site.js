@@ -17,7 +17,7 @@
         if (!r.ok) throw new Error("http " + r.status);
         f.reset();
         msg.className = "msg ok";
-        msg.textContent = "Dziękujemy! Napiszemy w dniu premiery.";
+        msg.textContent = "Dziękujemy za rejestrację! Sprawdź spam, potwierdzenie mogło tam trafić. Napiszemy w dniu premiery.";
       }).catch(function () {
         msg.className = "msg err";
         msg.textContent = "Nie udało się zapisać. Spróbuj za chwilę albo napisz na kontakt@svojo.pl.";
