@@ -1,5 +1,11 @@
 (function () {
   var base = (window.SVOJO_API || "").replace(/\/$/, "");
+  fetch(base + "/api/count").then(function (r) { return r.json(); }).then(function (d) {
+    if (d.confirmed >= 50) document.querySelectorAll(".count").forEach(function (el) {
+      el.textContent = "Już " + d.confirmed + " osób czeka na premierę.";
+      el.hidden = false;
+    });
+  }).catch(function () {});
   document.querySelectorAll("form.wl").forEach(function (f) {
     var msg = f.querySelector(".msg"), btn = f.querySelector("button");
     f.addEventListener("submit", function (e) {
