@@ -12,8 +12,8 @@ header{padding:22px 0}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:800;font-size:22px;letter-spacing:.04em}
 .brand img{width:40px;height:40px;border-radius:10px}
-.topnav a{display:inline-block;padding:10px 4px;font-weight:600;font-size:15px;text-decoration:none}
-.topnav a:hover{text-decoration:underline}
+.topnav a{display:inline-block;padding:9px 16px;font-weight:600;font-size:15px;text-decoration:none;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.topnav a:hover{text-decoration:underline;border-color:var(--accent)}
 .hero{position:relative;overflow:hidden;padding:24px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
 .badge{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:99px;margin-bottom:22px}
@@ -52,12 +52,13 @@ footer .wrap{display:flex;gap:32px;align-items:center;justify-content:space-betw
 footer img{width:120px}
 footer a{color:var(--text);display:inline-block;padding:6px 2px}
 .note{font-size:13px;color:var(--muted);margin-top:28px;max-width:640px}
-.doc{padding:40px 0 80px;max-width:760px}
+.doc{padding-top:40px;padding-bottom:80px;max-width:760px}
 .doc h1{font-size:clamp(28px,4vw,40px)}
 .doc h2{font-size:22px;margin:36px 0 10px}
 .doc p,.doc li{color:#CFC8BA;font-size:16px;margin-bottom:10px}
 .doc ul{padding-left:22px}
 @media(max-width:860px){body{background:radial-gradient(ellipse 90% 340px at 50% -80px,rgba(1,222,232,.07),transparent 70%) no-repeat var(--bg)}.hero .wrap,.who{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr}.photo{aspect-ratio:4/3}section{padding:48px 0}.hero{padding-bottom:48px}.lead{font-size:17px}.row{flex-direction:column}.wl button{padding:15px 24px}}
+@media(max-width:480px){header .wrap{gap:12px;row-gap:12px}.brand{gap:10px;font-size:20px}.brand img{width:36px;height:36px}.topnav a{font-size:14px;padding:8px 12px}}
 .faq{max-width:760px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
 .faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:6px 0}
