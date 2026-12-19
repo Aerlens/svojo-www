@@ -25,8 +25,8 @@
   document.querySelectorAll("form.wl").forEach(function (f) {
     var msg = f.querySelector(".msg"), btn = f.querySelector("button");
     var panel = f.querySelector(".beta-panel");
-    function purpose() { var r = f.querySelector('input[name="purpose"]:checked'); return r ? r.value : "premiere"; }
-    function syncPanel() { if (panel) panel.hidden = purpose() !== "beta"; }
+    function purpose() { var r = f.querySelector('input[name="purpose"]:checked'); return r ? r.value : (f.getAttribute("data-purpose") || "premiere"); }
+    function syncPanel() { var b=purpose()==="beta"; if (panel) panel.hidden = !b; f.classList.toggle("is-beta", b); }
     f.querySelectorAll('input[name="purpose"]').forEach(function (r) { r.addEventListener("change", syncPanel); });
     syncPanel();
     function picked(name) { var r = f.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
@@ -49,16 +49,19 @@
       e.preventDefault();
       msg.className = "msg";
       var email = f.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = "msg err"; msg.textContent = "Wpisz poprawny adres e-mail."; return; }
-      if (!f.consent.checked) { msg.className = "msg err"; msg.textContent = "Zaznacz zgodę, żebyśmy mogli napisać."; return; }
       var isBeta = purpose() === "beta";
-      if (isBeta && !(f.beta_consent && f.beta_consent.checked)) { msg.className = "msg err"; msg.textContent = "Zaznacz zgodę na kontakt w sprawie bety, żebyśmy mogli się odezwać."; return; }
+      function fail(text, field) { msg.className = "msg err"; msg.textContent = text; if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); } }
+      f.email.removeAttribute("aria-invalid"); f.consent.removeAttribute("aria-invalid");
+      if (f.beta_consent) f.beta_consent.removeAttribute("aria-invalid");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail("Wpisz poprawny adres e-mail.", f.email); return; }
+      if (!isBeta && !f.consent.checked) { fail("Zaznacz zgodę, żebyśmy mogli napisać.", f.consent); return; }
+      if (isBeta && !(f.beta_consent && f.beta_consent.checked)) { fail("Zaznacz zgodę na kontakt w sprawie bety, żebyśmy mogli się odezwać.", f.beta_consent); return; }
       if (siteKey && widgetId !== null && !token) { msg.className = "msg err"; msg.textContent = "Chwileczkę, sprawdzamy zabezpieczenie. Spróbuj za moment."; return; }
       btn.disabled = true;
       fetch(base + "/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, consent: true, website: f.website.value, source: f.getAttribute("data-source"), turnstile: token,
+        body: JSON.stringify({ email: email, consent: !!f.consent.checked, website: f.website.value, source: f.getAttribute("data-source"), turnstile: token,
           purpose: isBeta ? "beta" : "premiere",
           household_size: isBeta ? picked("household_size") : null,
           different_eating: isBeta ? picked("different_eating") : null,
@@ -70,10 +73,10 @@
         f.reset(); syncPanel();
         msg.className = "msg ok";
         msg.textContent = isBeta
-          ? "Dziękujemy za zgłoszenie do bety! Sprawdź spam, potwierdzenie mogło tam trafić. Odezwiemy się do wybranych rodzin."
-          : "Dziękujemy za rejestrację! Sprawdź spam, potwierdzenie mogło tam trafić. Napiszemy w dniu premiery.";
+          ? "Dziękujemy za zgłoszenie do bety! Sprawdź skrzynkę i kliknij link, żeby potwierdzić zgłoszenie. Odezwiemy się do wybranych rodzin."
+          : "Dziękujemy za rejestrację! Sprawdź skrzynkę i kliknij link, żeby potwierdzić zapis. Napiszemy w dniu premiery.";
       }).catch(function (err) {
-        msg.className = "msg err";
+        msg.className = "msg err"; f.email.focus();
         msg.textContent = err && err.message === "captcha"
           ? "Nie udało się sprawdzić zabezpieczenia. Odśwież stronę i spróbuj jeszcze raz albo napisz na kontakt@svojo.pl."
           : "Nie udało się zapisać. Spróbuj za chwilę albo napisz na kontakt@svojo.pl.";
