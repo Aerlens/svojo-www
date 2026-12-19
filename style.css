@@ -117,3 +117,12 @@ form.wl.is-beta .consent-optional{display:inline}
 .topnav{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 .beta-link{margin-top:16px;font-weight:700}.beta-link a{color:var(--accent)}
 @media(max-width:560px){.topnav{gap:10px;font-size:14px}}
+
+/* Paczka beta wszedzie 2026-12-19 */
+.topnav .nav-beta{background:linear-gradient(135deg,var(--accent),#02D2DF);color:#02090D;border-color:transparent;font-weight:800}
+.section-cta{margin-top:32px}
+@media(max-width:560px){header .wrap{gap:10px}.topnav{width:100%;justify-content:flex-start;gap:8px}.topnav a{padding:8px 11px;font-size:13px}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
