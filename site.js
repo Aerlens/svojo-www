@@ -25,7 +25,7 @@
   document.querySelectorAll("form.wl").forEach(function (f) {
     var msg = f.querySelector(".msg"), btn = f.querySelector("button");
     var panel = f.querySelector(".beta-panel");
-    function purpose() { var r = f.querySelector('input[name="purpose"]:checked'); return r ? r.value : "premiere"; }
+    function purpose() { var r = f.querySelector('input[name="purpose"]:checked'); return r ? r.value : (f.getAttribute("data-purpose") || "premiere"); }
     function syncPanel() { var b=purpose()==="beta"; if (panel) panel.hidden = !b; f.classList.toggle("is-beta", b); }
     f.querySelectorAll('input[name="purpose"]').forEach(function (r) { r.addEventListener("change", syncPanel); });
     syncPanel();

@@ -113,3 +113,7 @@ footer a{color:var(--text);display:inline-block;padding:6px 2px}
 .wl input[type=email][aria-invalid="true"]{border-color:#FF6B6B;outline:2px solid #FF6B6B;outline-offset:1px}
 .consent-optional{display:none}
 form.wl.is-beta .consent-optional{display:inline}
+
+.topnav{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.beta-link{margin-top:16px;font-weight:700}.beta-link a{color:var(--accent)}
+@media(max-width:560px){.topnav{gap:10px;font-size:14px}}
