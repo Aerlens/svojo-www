@@ -1,0 +1,25 @@
+name = "svojo-api"
+main = "src/index.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+
+# Baza D1: po utworzeniu bazy w panelu Cloudflare wpisz tu database_id.
+[[d1_databases]]
+binding = "DB"
+database_name = "svojo-waitlist"
+database_id = "dfed4f82-9604-49f5-a6b1-c6b7024de858"
+
+[vars]
+# Publiczne ustawienia (nie sekrety).
+SITE_URL = "https://svojo.pl"
+FROM_EMAIL = "Svojo <kontakt@svojo.pl>"
+NOTIFY_EMAIL = "kontakt@svojo.pl"
+ALLOWED_ORIGINS = "https://svojo.pl,https://www.svojo.pl"
+TOKEN_TTL_HOURS = "72"
+
+# Sekrety ustawiaj TYLKO przez panel Cloudflare / wrangler secret, nigdy w tym pliku:
+#   RESEND_API_KEY        - klucz Resend tylko do wysylki
+#   TURNSTILE_SECRET      - sekret widgetu Turnstile (pusty = weryfikacja wylaczona)
+#   ADMIN_TOKEN           - token do chronionego eksportu listy
+#   REPORT_WEBHOOK_SECRET - sekret naglowka x-webhook-secret webhooka Supabase
+#                           (POST /api/report-notify; brak = endpoint zwraca 503)
