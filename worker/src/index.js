@@ -118,6 +118,13 @@ function betaNotifyEmail(env) {
   return env.NOTIFY_EMAIL || "kontakt@svojo.pl";
 }
 
+// Powiadomienia o zgłoszeniach z aplikacji („Zgłoś uwagę”) trafiają na
+// pomoc@svojo.pl (decyzja Marcina 22.12.2026); powiadomienia beta/premiera
+// zostają na kontakt@svojo.pl.
+function reportNotifyEmail(env) {
+  return env.REPORT_NOTIFY_EMAIL || "pomoc@svojo.pl";
+}
+
 function betaNotifyMail(signup, eventLabel, eventAt) {
   const phoneLabel = { iphone: "iPhone", android: "Android", oba: "iPhone i Android" }[signup.phone] || "nie podano";
   const differentLabel = signup.different_eating || "nie podano";
@@ -352,7 +359,7 @@ async function handleReportNotify(request, env) {
   const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
   const subject = `Nowe zgłoszenie w Svojo: ${category.replace(/[\r\n]+/g, " ")}`;
   // Błąd wysyłki zwraca 500 (przez główny catch), żeby Supabase mógł ponowić webhook.
-  await sendMail(env, betaNotifyEmail(env), subject, html, text);
+  await sendMail(env, reportNotifyEmail(env), subject, html, text);
   return json(env, request, { ok: true });
 }
 

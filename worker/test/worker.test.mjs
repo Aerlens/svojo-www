@@ -247,14 +247,15 @@ const reportPost = (body, secret) =>
     body: JSON.stringify(body),
   });
 
-test("report-notify: poprawny webhook wysyła mail na kontakt@svojo.pl (fallback bez NOTIFY_EMAIL), bez user_id", async () => {
-  const e = env(); // celowo bez NOTIFY_EMAIL
+test("report-notify: poprawny webhook wysyła mail na pomoc@svojo.pl (fallback bez REPORT_NOTIFY_EMAIL), bez user_id", async () => {
+  const e = env(); // celowo bez REPORT_NOTIFY_EMAIL; NOTIFY_EMAIL nie steruje zgłoszeniami
+  e.NOTIFY_EMAIL = "kontakt@svojo.pl";
   e.REPORT_WEBHOOK_SECRET = "sekret-webhooka-test";
   const mails = captureMails();
   const res = await worker.fetch(reportPost(reportBody(), "sekret-webhooka-test"), e);
   assert.equal(res.status, 200);
   assert.equal(mails.length, 1);
-  assert.equal(mails[0].to[0], "kontakt@svojo.pl");
+  assert.equal(mails[0].to[0], "pomoc@svojo.pl");
   assert.equal(mails[0].subject, "Nowe zgłoszenie w Svojo: Błąd");
   assert.match(mails[0].text, /Kategoria: Błąd/);
   assert.match(mails[0].text, /Opis: Karuzela dań nie przesuwa kropek\./);
