@@ -70,11 +70,25 @@
       }).then(function (r) {
         if (r.status === 400) return r.json().then(function (d) { throw new Error(d && /^captcha_/.test(d.error || "") ? "captcha" : "http 400"); }, function () { throw new Error("http 400"); });
         if (!r.ok) throw new Error("http " + r.status);
-        f.reset(); syncPanel();
-        msg.className = "msg ok";
-        msg.textContent = isBeta
-          ? "Dziękujemy za zgłoszenie do bety! Sprawdź skrzynkę i kliknij link, żeby potwierdzić zgłoszenie. Odezwiemy się do wybranych rodzin."
-          : "Dziękujemy za rejestrację! Sprawdź skrzynkę i kliknij link, żeby potwierdzić zapis. Napiszemy w dniu premiery.";
+        var panelOk = document.createElement("div");
+        panelOk.className = "success-panel";
+        panelOk.setAttribute("role", "status");
+        panelOk.setAttribute("aria-live", "polite");
+        panelOk.tabIndex = -1;
+        var check = document.createElement("span");
+        check.className = "success-check";
+        check.setAttribute("aria-hidden", "true");
+        check.textContent = "\u2713";
+        var textOk = document.createElement("p");
+        textOk.textContent = isBeta
+          ? "Zgłoszenie zapisane. Sprawdź skrzynkę i kliknij link, żeby potwierdzić zgłoszenie do bety. Odezwiemy się do wybranych rodzin."
+          : "Zapis przyjęty. Sprawdź skrzynkę i kliknij link, żeby potwierdzić zapis. Napiszemy w dniu premiery.";
+        panelOk.appendChild(check);
+        panelOk.appendChild(textOk);
+        f.parentNode.insertBefore(panelOk, f);
+        f.hidden = true;
+        panelOk.scrollIntoView({ behavior: "smooth", block: "center" });
+        panelOk.focus({ preventScroll: true });
       }).catch(function (err) {
         msg.className = "msg err"; f.email.focus();
         msg.textContent = err && err.message === "captcha"

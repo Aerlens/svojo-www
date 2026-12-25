@@ -126,3 +126,9 @@ form.wl.is-beta .consent-optional{display:inline}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.success-panel{max-width:520px;border:1px solid var(--accent);background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:0 0 0 1px rgba(1,222,232,.35),0 0 28px rgba(2,251,254,.18);text-align:left}
+.success-panel:focus{outline:2px solid var(--accent);outline-offset:3px}
+.success-panel .success-check{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#02D2DF);color:#02090D;font-weight:800;margin-bottom:12px}
+.success-panel p{margin:0;font-weight:700;line-height:1.55}
+.cta .success-panel{margin:0 auto}
