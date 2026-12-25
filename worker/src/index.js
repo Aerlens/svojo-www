@@ -52,7 +52,7 @@ function randomToken() {
 function corsHeaders(env, request) {
   const allowed = (env.ALLOWED_ORIGINS || "https://svojo.pl").split(",").map((s) => s.trim());
   const origin = request.headers.get("Origin") || "";
-  const headers = { "Content-Type": "application/json; charset=utf-8", Vary: "Origin" };
+  const headers = { "Content-Type": "application/json; charset=utf-8", Vary: "Origin", "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store" };
   if (allowed.includes(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
@@ -81,15 +81,16 @@ async function rateLimit(env, key, max, windowMinutes) {
 }
 
 async function verifyTurnstile(env, token, ip) {
-  if (!env.TURNSTILE_SECRET) return true; // weryfikacja wylaczona do czasu ustawienia sekretu
+  if (!env.TURNSTILE_SECRET) return false; // fail-closed: brak sekretu = brak zapisu (przed wdrozeniem potwierdz sekret w panelu Cloudflare)
   if (!token) return false;
   const form = new FormData();
   form.append("secret", env.TURNSTILE_SECRET);
   form.append("response", token);
   if (ip) form.append("remoteip", ip);
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form, signal: AbortSignal.timeout(5000) }).catch(() => null);
+  if (!res) return false;
   const data = await res.json().catch(() => ({}));
-  return data.success === true;
+  return data.success === true && (!data.hostname || data.hostname === "svojo.pl" || data.hostname === "www.svojo.pl");
 }
 
 async function sendMail(env, to, subject, html, text) {
@@ -169,8 +170,10 @@ function confirmMail(env, purpose, link) {
 }
 
 async function handleWaitlist(request, env) {
+  if (Number(request.headers.get("Content-Length") || 0) > 16384) return json(env, request, { error: "too_large" }, 413);
   let body;
   try { body = await request.json(); } catch { return json(env, request, { error: "bad_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json(env, request, { error: "bad_json" }, 400);
   if (body.website) return json(env, request, { ok: true }); // honeypot: cicho odrzucamy boty
   const { value, error } = validateSignup(body);
   if (error) return json(env, request, { error }, 400);
@@ -251,7 +254,7 @@ async function handleWaitlist(request, env) {
           "Potwierdzone zgłoszenie do bety Svojo (aktualizacja)",
           "Potwierdzone zgłoszenie do bety Svojo (aktualizacja)", now);
       }
-      return json(env, request, { ok: true, already_confirmed: true });
+      return json(env, request, { ok: true }); // bez enumeracji: nie zdradzamy, czy adres jest potwierdzony
     }
   }
 
@@ -333,8 +336,10 @@ async function handleReportNotify(request, env) {
   if (!(await secretMatches(request.headers.get("x-webhook-secret"), env.REPORT_WEBHOOK_SECRET))) {
     return json(env, request, { error: "unauthorized" }, 401);
   }
+  if (Number(request.headers.get("Content-Length") || 0) > 16384) return json(env, request, { error: "too_large" }, 413);
   let body;
   try { body = await request.json(); } catch { return json(env, request, { error: "bad_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json(env, request, { error: "bad_json" }, 400);
   if (!body || body.type !== "INSERT" || body.table !== "error_reports" ||
       !body.record || typeof body.record !== "object") {
     return json(env, request, { error: "unsupported_event" }, 400);
@@ -372,7 +377,11 @@ async function handleCount(request, env) {
 
 async function handleAdminList(request, env) {
   const token = request.headers.get("x-admin-token") || "";
-  if (!env.ADMIN_TOKEN || token !== env.ADMIN_TOKEN) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (!(await rateLimit(env, "admin:" + (await sha256(ip)), 20, 60))) {
+    return json(env, request, { error: "rate_limited" }, 429);
+  }
+  if (!env.ADMIN_TOKEN || !(await secretMatches(token, env.ADMIN_TOKEN))) {
     return json(env, request, { error: "unauthorized" }, 401);
   }
   const url = new URL(request.url);
