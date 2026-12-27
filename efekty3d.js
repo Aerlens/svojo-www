@@ -7,8 +7,8 @@
     var mini=false,ticking=false;
     function onScroll(){
       var y=window.scrollY||window.pageYOffset||0;
-      if(!mini&&y>70){mini=true;header.classList.add("hdr-mini");}
-      else if(mini&&y<24){mini=false;header.classList.remove("hdr-mini");}
+      if(!mini&&y>90){mini=true;header.classList.add("hdr-mini");}
+      else if(mini&&y<36){mini=false;header.classList.remove("hdr-mini");}
       ticking=false;
     }
     window.addEventListener("scroll",function(){
