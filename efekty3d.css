@@ -1,0 +1,62 @@
+/* Efekty 3D i zwijany naglowek na calej svojo.pl, spojne ze strona glowna */
+
+/* Naglowek zmniejsza sie przy przewijaniu, na kazdym ekranie */
+header{transition:background .35s,box-shadow .35s}
+header .wrap,header .p-nav,header .nav{transition:padding .35s ease}
+header .brand-mark,header .p-brand-mark{transition:width .35s ease,height .35s ease,border-radius .35s ease}
+header .brand-mark img,header .p-brand-mark img{transition:width .35s ease,height .35s ease}
+header .brand-name,header .p-brand-name{transition:font-size .35s ease}
+header .brand-tag,header .p-brand-tag{transition:opacity .25s ease,max-height .35s ease;overflow:hidden;max-height:20px}
+header .nav-links a,header .p-links a{transition:padding .35s ease,font-size .35s ease,opacity .25s ease,transform .25s ease,box-shadow .25s ease,border-color .25s ease,color .25s ease}
+header.hdr-mini{box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 34px rgba(1,222,232,.14);background:rgba(2,9,13,.94)}
+header.hdr-mini .p-nav,header.hdr-mini .nav{padding-top:7px;padding-bottom:7px;flex-wrap:nowrap}
+header.hdr-mini .brand-mark,header.hdr-mini .p-brand-mark{width:34px;height:34px;border-radius:10px}
+header.hdr-mini .brand-mark img,header.hdr-mini .p-brand-mark img{width:27px;height:27px}
+header.hdr-mini .brand-name,header.hdr-mini .p-brand-name{font-size:16px}
+header.hdr-mini .brand-tag,header.hdr-mini .p-brand-tag{opacity:0;max-height:0}
+header.hdr-mini .nav-links a:not(.btn),header.hdr-mini .p-links a:not(.p-cta){display:none}
+header.hdr-mini .nav-links a.btn,header.hdr-mini .p-links a.p-cta{padding:8px 16px;font-size:13.5px;min-height:36px;white-space:nowrap}
+header.hdr-mini .brand,header.hdr-mini .p-brand{gap:9px}
+
+/* Warstwy swiatla i poswiata na podstronach */
+.sub .p-hero{position:relative}
+.sub .p-hero::before{content:"";position:absolute;inset:-40px -10% auto;height:340px;pointer-events:none;
+ background:radial-gradient(560px 240px at 18% 0,rgba(2,251,254,.16),transparent 65%),
+ radial-gradient(460px 220px at 88% 10%,rgba(1,222,232,.12),transparent 65%)}
+.sub .p-hero>*{position:relative}
+.sub .p-card,.sub .p-guide,.sub .p-beta,.sub .p-social a,.sub .p-mail,.sub .p-proof span{position:relative;transform-style:preserve-3d}
+.sub .p-card::before,.sub .p-guide::before,.sub .p-beta::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(180deg,rgba(252,237,214,.07),transparent 34%),
+ radial-gradient(420px 180px at 85% -10%,rgba(2,251,254,.14),transparent 65%)}
+.sub .p-guide .p-gico,.sub .p-beta img.p-bico,.sub .p-social .p-sico{transform:translateZ(34px)}
+.sub .p-guide h2,.sub .p-guide h3,.sub .p-guide p,.sub .p-guide .p-more{transform:translateZ(18px)}
+.sub .p-guide::after,.sub .p-social a::after,.sub .p-mail::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+ background:linear-gradient(115deg,transparent 30%,rgba(2,251,254,.13) 48%,transparent 62%)}
+.sub .p-guide:hover::after,.sub .p-social a:hover::after,.sub .p-mail:hover::after{opacity:1}
+.sub .p-proof span{transition:transform .3s,box-shadow .3s,border-color .3s}
+.sub .p-proof span:hover{transform:perspective(700px) rotateX(7deg) translateY(-3px);border-color:rgba(1,222,232,.6);
+ box-shadow:0 24px 44px rgba(0,0,0,.5),0 0 34px rgba(1,222,232,.22)}
+.sub .p-eyebrow{box-shadow:0 0 26px rgba(1,222,232,.20),inset 0 1px 0 rgba(252,237,214,.10)}
+.sub .p-toc a:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.4),0 0 18px rgba(1,222,232,.18)}
+.sub .p-card h2{text-shadow:0 0 26px rgba(1,222,232,.14)}
+
+/* Filmowe wejscia sekcji, tresc zawsze konczy widoczna */
+html.fx .fx-reveal{opacity:0;transform:perspective(1000px) translateY(30px) rotateX(7deg);
+ transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.fx .fx-reveal.fx-in{opacity:1;transform:none}
+
+/* Czasteczki swiatla */
+#fx-particles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+.sub header,.sub main,.sub footer{position:relative;z-index:1}
+
+@media(max-width:640px){
+ header.hdr-mini .p-nav,header.hdr-mini .nav{gap:10px}
+ header.hdr-mini .nav-links a.btn,header.hdr-mini .p-links a.p-cta{padding:7px 13px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ header,header .wrap,header .p-nav,header .nav,header .brand-mark,header .p-brand-mark,
+ header .brand-name,header .p-brand-name,header .brand-tag,header .p-brand-tag,
+ header .nav-links a,header .p-links a{transition:none!important}
+ html.fx .fx-reveal{opacity:1;transform:none;transition:none}
+ #fx-particles{display:none}
+}
