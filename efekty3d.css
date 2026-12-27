@@ -1,41 +1,8 @@
-/* Efekty 3D i zwijany naglowek na calej svojo.pl, spojne ze strona glowna */
+/* Efekty 3D na calej svojo.pl, spojne ze strona glowna */
 
-/* Naglowek zmniejsza sie przy przewijaniu, na kazdym ekranie.
-   Przejscie celowo dlugie i lagodne, a linki zwijaja sie stopniowo
-   (szerokosc, wysokosc i przezroczystosc), wiec tresc nie skacze. */
-header{--hdr-dur:.72s;--hdr-ease:cubic-bezier(.22,1,.36,1);
- transition:background var(--hdr-dur) var(--hdr-ease),box-shadow var(--hdr-dur) var(--hdr-ease)}
-header .wrap,header .p-nav,header .nav{transition:padding var(--hdr-dur) var(--hdr-ease),gap var(--hdr-dur) var(--hdr-ease)}
-header .brand,header .p-brand{transition:gap var(--hdr-dur) var(--hdr-ease)}
-header .brand-mark,header .p-brand-mark{transition:width var(--hdr-dur) var(--hdr-ease),height var(--hdr-dur) var(--hdr-ease),border-radius var(--hdr-dur) var(--hdr-ease)}
-header .brand-mark img,header .p-brand-mark img{transition:width var(--hdr-dur) var(--hdr-ease),height var(--hdr-dur) var(--hdr-ease)}
-header .brand-name,header .p-brand-name{transition:font-size var(--hdr-dur) var(--hdr-ease)}
-header .brand-tag,header .p-brand-tag{transition:opacity .45s ease,max-height var(--hdr-dur) var(--hdr-ease),margin var(--hdr-dur) var(--hdr-ease);overflow:hidden;max-height:20px}
-header .nav-links,header .p-links{transition:gap var(--hdr-dur) var(--hdr-ease)}
-header .nav-links a,header .p-links a{max-width:240px;max-height:64px;overflow:hidden;white-space:nowrap;visibility:visible;
- transition:max-width var(--hdr-dur) var(--hdr-ease),max-height var(--hdr-dur) var(--hdr-ease),
- padding var(--hdr-dur) var(--hdr-ease),font-size var(--hdr-dur) var(--hdr-ease),
- opacity .45s ease,transform var(--hdr-dur) var(--hdr-ease),
- box-shadow .3s ease,border-color .3s ease,color .3s ease,background .3s ease,visibility 0s}
-header .nav-links a img,header .p-links a img{transition:width var(--hdr-dur) var(--hdr-ease),height var(--hdr-dur) var(--hdr-ease),opacity .4s ease}
-header.hdr-mini{box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 34px rgba(1,222,232,.14);background:rgba(2,9,13,.94)}
-header.hdr-mini .p-nav,header.hdr-mini .nav{padding-top:7px;padding-bottom:7px}
-header.hdr-mini .brand-mark,header.hdr-mini .p-brand-mark{width:34px;height:34px;border-radius:10px}
-header.hdr-mini .brand-mark img,header.hdr-mini .p-brand-mark img{width:27px;height:27px}
-header.hdr-mini .brand-name,header.hdr-mini .p-brand-name{font-size:16px}
-header.hdr-mini .brand-tag,header.hdr-mini .p-brand-tag{opacity:0;max-height:0;margin-top:0}
-header.hdr-mini .nav-links,header.hdr-mini .p-links{gap:0}
-header.hdr-mini .nav-links a:not(.btn),header.hdr-mini .p-links a:not(.p-cta){
- max-width:0;max-height:0;padding:0;opacity:0;transform:translateY(-8px) scale(.9);
- border-color:transparent;pointer-events:none;visibility:hidden;
- transition:max-width var(--hdr-dur) var(--hdr-ease),max-height var(--hdr-dur) var(--hdr-ease),
- padding var(--hdr-dur) var(--hdr-ease),font-size var(--hdr-dur) var(--hdr-ease),
- opacity .4s ease,transform var(--hdr-dur) var(--hdr-ease),
- box-shadow .3s ease,border-color .3s ease,color .3s ease,background .3s ease,
- visibility 0s linear var(--hdr-dur)}
-header.hdr-mini .nav-links a:not(.btn) img,header.hdr-mini .p-links a:not(.p-cta) img{width:0;height:0;opacity:0}
-header.hdr-mini .nav-links a.btn,header.hdr-mini .p-links a.p-cta{padding:8px 16px;font-size:13.5px;min-height:36px;white-space:nowrap}
-header.hdr-mini .brand,header.hdr-mini .p-brand{gap:9px}
+/* Naglowek przewija sie naturalnie do gory razem ze strona:
+   bez zwijania, bez przyklejenia, bez nachodzenia na tresc. */
+header{position:static!important;top:auto!important}
 
 /* Warstwy swiatla i poswiata na podstronach */
 .sub .p-hero{position:relative}
@@ -68,15 +35,7 @@ html.fx .fx-reveal.fx-in{opacity:1;transform:none}
 #fx-particles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
 .sub header,.sub main,.sub footer{position:relative;z-index:1}
 
-@media(max-width:640px){
- header.hdr-mini .p-nav,header.hdr-mini .nav{gap:10px}
- header.hdr-mini .nav-links a.btn,header.hdr-mini .p-links a.p-cta{padding:7px 13px;font-size:13px}
-}
 @media(prefers-reduced-motion:reduce){
- header,header .wrap,header .p-nav,header .nav,header .brand,header .p-brand,
- header .brand-mark,header .p-brand-mark,header .brand-name,header .p-brand-name,
- header .brand-tag,header .p-brand-tag,header .nav-links,header .p-links,
- header .nav-links a,header .p-links a,header .nav-links a img,header .p-links a img{transition:none!important}
  html.fx .fx-reveal{opacity:1;transform:none;transition:none}
  #fx-particles{display:none}
 }
