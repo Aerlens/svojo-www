@@ -1,21 +1,6 @@
 (function(){
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Naglowek zmniejsza sie przy przewijaniu, na kazdej stronie */
-  var header=document.querySelector("header");
-  if(header){
-    var mini=false,ticking=false;
-    function onScroll(){
-      var y=window.scrollY||window.pageYOffset||0;
-      if(!mini&&y>90){mini=true;header.classList.add("hdr-mini");}
-      else if(mini&&y<36){mini=false;header.classList.remove("hdr-mini");}
-      ticking=false;
-    }
-    window.addEventListener("scroll",function(){
-      if(!ticking){ticking=true;window.requestAnimationFrame(onScroll);}
-    },{passive:true});
-    onScroll();
-  }
   if(reduced)return;
   document.documentElement.classList.add("fx");
 
