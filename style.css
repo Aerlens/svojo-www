@@ -63,8 +63,8 @@ footer a{color:var(--text);display:inline-block;padding:6px 2px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
 .faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:6px 0}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";color:var(--accent);font-weight:800}
-.faq details[open] summary:after{content:"\2212"}
+.faq summary:after{content:none}
+.faq details[open] summary:after{content:none}
 .faq p{color:var(--muted);margin-top:12px;font-size:15px}
 .hero{padding-bottom:96px}.hero .wrap{gap:128px}.hero .lead,.hero form.wl{max-width:452px}
 .hero-visual{position:relative;max-width:600px;margin-left:auto;width:100%}
