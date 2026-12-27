@@ -11,7 +11,7 @@
 // ADMIN_TOKEN, REPORT_WEBHOOK_SECRET.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const HOUSEHOLD = new Set(["1-2", "2", "3", "4", "5+"]);
+const HOUSEHOLD = new Set(["1", "1-2", "2", "3", "4", "5+"]);
 const DIFFERENT = new Set(["tak", "nie", "wolę nie odpowiadać", "wole nie odpowiadac"]);
 const PHONE = new Set(["iphone", "android", "oba"]);
 

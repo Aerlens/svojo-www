@@ -53,9 +53,9 @@ function fakeDb() {
   };
 }
 
-const env = () => ({ DB: fakeDb(), ALLOWED_ORIGINS: "https://svojo.pl", SITE_URL: "https://svojo.pl", RESEND_API_KEY: "test", FROM_EMAIL: "Svojo <kontakt@svojo.pl>" });
+const env = () => ({ DB: fakeDb(), ALLOWED_ORIGINS: "https://svojo.pl", SITE_URL: "https://svojo.pl", RESEND_API_KEY: "test", TURNSTILE_SECRET: "test-secret", FROM_EMAIL: "Svojo <kontakt@svojo.pl>" });
 const post = (body, origin = "https://svojo.pl") =>
-  new Request("https://api.svojo.pl/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(body) });
+  new Request("https://api.svojo.pl/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify({ turnstile: "test-token", ...body }) });
 
 test("walidacja: beta bez zgody premierowej dozwolona, bez beta_consent odrzucana", () => {
   assert.equal(validateSignup({ email: "a@b.pl", purpose: "beta", consent: false, beta_consent: true }).value.purpose, "beta");
@@ -66,7 +66,7 @@ test("walidacja: beta bez zgody premierowej dozwolona, bez beta_consent odrzucan
 
 test("zapis premiery wysyła mail i zapisuje osobny czas zgody", async () => {
   const e = env(); let sent = null;
-  globalThis.fetch = async (url, opts) => { sent = JSON.parse(opts.body); return { ok: true, status: 200 }; };
+  globalThis.fetch = async (url, opts) => { if (String(url).includes("siteverify")) return { ok: true, status: 200, json: async () => ({ success: true, hostname: "svojo.pl" }) }; sent = JSON.parse(opts.body); return { ok: true, status: 200 }; };
   const res = await worker.fetch(post({ email: "Anna@Example.pl", consent: true, purpose: "premiere", source: "hero" }), e);
   assert.equal(res.status, 200);
   const row = e.DB.signups.get("anna@example.pl");
@@ -77,7 +77,7 @@ test("zapis premiery wysyła mail i zapisuje osobny czas zgody", async () => {
 
 test("beta bez zgody premierowej przechodzi, licznik i CORS", async () => {
   const e = env();
-  globalThis.fetch = async () => ({ ok: true, status: 200 });
+  globalThis.fetch = async (url) => String(url).includes("siteverify") ? { ok: true, status: 200, json: async () => ({ success: true, hostname: "svojo.pl" }) } : { ok: true, status: 200 };
   const res = await worker.fetch(post({ email: "b@example.pl", consent: false, beta_consent: true, purpose: "beta", household_size: "4", different_eating: "tak", phone: "iphone" }), e);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://svojo.pl");
@@ -109,7 +109,7 @@ test("eksport listy tylko z tokenem admina", async () => {
 
 function captureMails() {
   const mails = [];
-  globalThis.fetch = async (url, opts) => { mails.push(JSON.parse(opts.body)); return { ok: true, status: 200 }; };
+  globalThis.fetch = async (url, opts) => { if (String(url).includes("siteverify")) return { ok: true, status: 200, json: async () => ({ success: true, hostname: "svojo.pl" }) }; mails.push(JSON.parse(opts.body)); return { ok: true, status: 200 }; };
   return mails;
 }
 const betaBody = (over = {}) => ({
@@ -176,7 +176,7 @@ test("potwierdzona premiera zmienia cel na beta: powiadomienie potwierdzone (akt
   mails.length = 0;
   const res = await worker.fetch(post(betaBody()), e);
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).already_confirmed, true);
+  assert.equal((await res.json()).ok, true);
   assert.equal(mails.length, 1, "tylko powiadomienie, bez maila potwierdzającego");
   assert.equal(mails[0].to[0], "kontakt@svojo.pl");
   assert.equal(mails[0].subject, "Potwierdzone zgłoszenie do bety Svojo (aktualizacja)");
@@ -187,6 +187,7 @@ test("błąd wysyłki powiadomienia beta nie blokuje zapisu ani potwierdzenia", 
   const e = env();
   const mails = [];
   globalThis.fetch = async (url, opts) => {
+    if (String(url).includes("siteverify")) return { ok: true, status: 200, json: async () => ({ success: true, hostname: "svojo.pl" }) };
     const mail = JSON.parse(opts.body); mails.push(mail);
     return mail.to[0] === "kontakt@svojo.pl" ? { ok: false, status: 500 } : { ok: true, status: 200 };
   };
@@ -307,4 +308,15 @@ test("report-notify: escapuje HTML z opisu i nazwy dania", async () => {
   assert.ok(!mails[0].html.includes("<b>Pierogi</b>"));
   assert.match(mails[0].html, /&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt; &amp; koniec/);
   assert.match(mails[0].html, /&lt;b&gt;Pierogi&lt;\/b&gt;/);
+});
+
+test("beta: gospodarstwo jednoosobowe zapisuje household_size=1", async () => {
+  const e = env();
+  const mails = captureMails();
+  const res = await worker.fetch(post(betaBody({ household_size: "1" })), e);
+  assert.equal(res.status, 200);
+  assert.equal(e.DB.signups.get("rodzina@example.pl").household_size, "1");
+  const notify = mails.find((m) => m.to[0] === "kontakt@svojo.pl");
+  assert.match(notify.text, /Wielkość gospodarstwa: 1/);
+  assert.equal(validateSignup({ email: "a@b.pl", purpose: "beta", beta_consent: true, household_size: "1" }).value.household_size, "1");
 });
