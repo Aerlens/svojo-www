@@ -320,3 +320,26 @@ test("beta: gospodarstwo jednoosobowe zapisuje household_size=1", async () => {
   assert.match(notify.text, /Wielkość gospodarstwa: 1/);
   assert.equal(validateSignup({ email: "a@b.pl", purpose: "beta", beta_consent: true, household_size: "1" }).value.household_size, "1");
 });
+
+test("każdy mail ma logo i stopkę Svojo z social mediami, bez pauz", async () => {
+  const e = env();
+  e.REPORT_WEBHOOK_SECRET = "sekret-webhooka-test";
+  const mails = captureMails();
+  await worker.fetch(post({ email: "anna@example.pl", purpose: "premiere", consent: true, source: "hero" }), e);
+  await worker.fetch(post(betaBody()), e);
+  await worker.fetch(reportPost(reportBody(), "sekret-webhooka-test"), e);
+  assert.ok(mails.length >= 4, "premiera, beta, powiadomienie beta i zgłoszenie");
+  for (const mail of mails) {
+    assert.match(mail.html, /https:\/\/svojo-api\.svojo\.workers\.dev\/img\/logo-mail\.png/);
+    assert.match(mail.html, /Rodzinne posiłki bez główkowania/);
+    assert.match(mail.html, /instagram\.com\/svojo_pl/);
+    assert.match(mail.html, /tiktok\.com\/@svojo\.pl/);
+    assert.match(mail.html, /youtube\.com\/@svojo/);
+    assert.match(mail.html, /facebook\.com\/profile\.php\?id=61597605923276/);
+    assert.match(mail.html, /kontakt@svojo\.pl/);
+    assert.match(mail.text, /Svojo\. Rodzinne posiłki bez główkowania/);
+    assert.match(mail.text, /https:\/\/svojo\.pl · kontakt@svojo\.pl/);
+    assert.ok(!mail.html.includes("—") && !mail.html.includes("–"), "bez pauz w HTML");
+    assert.ok(!mail.text.includes("—") && !mail.text.includes("–"), "bez pauz w tekście");
+  }
+});
