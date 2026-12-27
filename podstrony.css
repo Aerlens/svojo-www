@@ -1,0 +1,151 @@
+/* Podstrony Svojo w nowym wyglądzie 3D, spójne ze stroną główną */
+:root{--cream:#FCEDD6;--cyan:#01DEE8;--surface:#0B151B;--surface3:#12242E;
+--card-grad:linear-gradient(180deg,rgba(18,36,46,.92),rgba(11,21,27,.88));
+--card-border:rgba(1,222,232,.26);
+--shadow-card:0 30px 60px rgba(0,0,0,.5),0 0 36px rgba(1,222,232,.10),inset 0 1px 0 rgba(252,237,214,.06)}
+html{overflow-x:clip;scroll-padding-top:96px}
+body.sub{overflow-x:clip;background:
+ radial-gradient(900px 520px at 88% -4%,rgba(1,222,232,.14),transparent 62%),
+ radial-gradient(760px 480px at -10% 32%,rgba(2,251,254,.07),transparent 60%),
+ radial-gradient(820px 520px at 92% 96%,rgba(1,222,232,.08),transparent 62%),var(--bg)}
+.sub .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:repeating-linear-gradient(115deg,transparent 0 118px,rgba(1,222,232,.03) 118px 119px)}
+.sub header,.sub main,.sub footer{position:relative;z-index:1}
+.sub img.ic3d{aspect-ratio:1/1;object-fit:contain}
+.sub .wrap{max-width:1120px}
+
+/* Nagłówek jak na stronie głównej */
+.sub header.p-head{padding:0;position:sticky;top:0;z-index:50;
+ background:rgba(2,9,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border-bottom:1px solid rgba(1,222,232,.16)}
+.sub .p-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.sub .p-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.sub .p-brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;
+ background:rgba(1,222,232,.10);border:1px solid rgba(1,222,232,.35);box-shadow:0 0 22px rgba(1,222,232,.22)}
+.sub .p-brand-mark img{width:38px;height:38px}
+.sub .p-brand-name{display:block;font-weight:800;font-size:21px;letter-spacing:.05em;line-height:1.1;color:var(--cream)}
+.sub .p-brand-tag{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.sub .p-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sub .p-links a{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+ font-weight:600;font-size:14.5px;text-decoration:none;color:var(--text);
+ background:rgba(11,21,27,.72);border:1px solid var(--line);transition:.25s;min-height:42px}
+.sub .p-links a img{width:17px;height:17px}
+.sub .p-links a:hover{color:var(--glow);border-color:rgba(1,222,232,.55);transform:translateY(-1px);
+ box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 18px rgba(1,222,232,.16)}
+.sub .p-links a.p-cta{background:linear-gradient(135deg,var(--cyan),#02D2DF);color:#02090D;font-weight:800;
+ border-color:transparent;box-shadow:0 0 26px rgba(2,251,254,.30)}
+.sub .p-links a.p-cta:hover{color:#02090D}
+
+/* Hero podstrony */
+.sub .p-hero{padding:56px 0 8px;text-align:left}
+.sub .p-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 15px 8px 11px;border-radius:999px;
+ border:1px solid rgba(1,222,232,.38);background:rgba(1,222,232,.07);color:var(--glow);
+ font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px}
+.sub .p-eyebrow img{width:19px;height:19px}
+.sub .p-hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.1;margin-bottom:16px;color:var(--cream);text-wrap:balance;max-width:880px}
+.sub .p-hero .p-lead{color:var(--muted);font-size:18px;max-width:720px}
+.sub .p-meta{color:var(--muted);font-size:14px;margin-top:14px}
+.sub .p-proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.sub .p-proof span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+ background:var(--card-grad);border:1px solid var(--card-border);box-shadow:var(--shadow-card);
+ font-size:14px;font-weight:600;color:var(--cream)}
+.sub .p-proof img{width:19px;height:19px}
+.sub .p-proof b{color:var(--glow)}
+
+/* Karty treści */
+.sub .p-card{background:var(--card-grad);border:1px solid var(--card-border);border-radius:28px;
+ box-shadow:var(--shadow-card);padding:clamp(24px,4vw,44px);margin:34px 0}
+.sub .p-card h2{font-size:clamp(22px,3vw,30px);line-height:1.2;color:var(--cream);margin:34px 0 12px;scroll-margin-top:110px}
+.sub .p-card h2:first-child{margin-top:0}
+.sub .p-card h3{font-size:19px;color:var(--cream);margin:26px 0 8px}
+.sub .p-card p{margin-bottom:14px;color:#D8DEDC}
+.sub .p-card ul,.sub .p-card ol{margin:0 0 16px 22px;color:#D8DEDC}
+.sub .p-card li{margin-bottom:8px}
+.sub .p-card a{color:var(--glow)}
+.sub .p-card strong{color:var(--cream)}
+
+/* Spis treści artykułu */
+.sub .p-toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.sub .p-toc a{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-size:13.5px;
+ font-weight:600;text-decoration:none;color:var(--muted);background:rgba(11,21,27,.72);border:1px solid var(--line);transition:.25s}
+.sub .p-toc a:hover{color:var(--glow);border-color:rgba(1,222,232,.55)}
+
+/* Siatka kart poradników */
+.sub .p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:34px 0}
+.sub .p-guide{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:26px;text-decoration:none;
+ background:var(--card-grad);border:1px solid var(--card-border);box-shadow:var(--shadow-card);
+ transition:transform .3s,border-color .3s,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.sub .p-guide:hover{border-color:rgba(1,222,232,.6);
+ box-shadow:0 34px 64px rgba(0,0,0,.55),0 0 44px rgba(1,222,232,.20),inset 0 1px 0 rgba(252,237,214,.08)}
+.sub .p-guide .p-gico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+ background:rgba(1,222,232,.11);border:1px solid rgba(1,222,232,.35);box-shadow:0 0 20px rgba(1,222,232,.16)}
+.sub .p-guide .p-gico img{width:42px;height:42px}
+.sub .p-guide h2,.sub .p-guide h3{font-size:19px;line-height:1.3;color:var(--cream);margin:0}
+.sub .p-guide p{color:var(--muted);font-size:15px;margin:0}
+.sub .p-guide .p-more{margin-top:auto;color:var(--glow);font-weight:700;font-size:14.5px}
+
+/* Baner beta i CTA */
+.sub .p-beta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(24px,4vw,38px);border-radius:28px;
+ margin:34px 0;background:linear-gradient(120deg,rgba(1,222,232,.16),rgba(11,21,27,.9) 55%);
+ border:1px solid rgba(1,222,232,.45);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 48px rgba(1,222,232,.20)}
+.sub .p-beta img.p-bico{width:64px;height:64px;flex:none}
+.sub .p-beta h2{font-size:clamp(21px,3vw,28px);color:var(--cream);margin:0 0 6px}
+.sub .p-beta p{color:var(--muted);margin:0;max-width:560px}
+.sub .p-btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:999px;text-decoration:none;
+ background:linear-gradient(135deg,var(--cyan),#02D2DF);color:#02090D;font-weight:800;font-size:15.5px;
+ box-shadow:0 0 30px rgba(2,251,254,.32);transition:.25s;margin-left:auto}
+.sub .p-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(1,222,232,.42)}
+.sub .p-btn-ghost{background:rgba(11,21,27,.72);border:1px solid var(--line);color:var(--cream);box-shadow:none;margin-left:0}
+
+/* Formularz beta w karcie */
+.sub .p-card form.wl{max-width:640px}
+.sub .p-card .beta-panel{margin-top:18px}
+.sub .p-card .opts label span{transition:.2s}
+
+/* Stopka jak na stronie głównej */
+.sub footer.p-foot{border-top:1px solid var(--line);padding:52px 0 40px;margin-top:26px;
+ background:radial-gradient(760px 420px at 88% -6%,rgba(1,222,232,.07),transparent 62%)}
+.sub .p-foot-grid{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:40px}
+.sub .p-foot-logo{width:104px;height:auto;aspect-ratio:auto}
+.sub .p-foot-about{color:var(--muted);font-size:15px;margin:16px 0 22px;max-width:420px}
+.sub .p-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}
+.sub .p-social a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:20px;
+ text-decoration:none;text-align:center;background:var(--card-grad);border:1px solid var(--card-border);
+ box-shadow:var(--shadow-card);transition:.3s;transform-style:preserve-3d}
+.sub .p-social a:hover{border-color:rgba(1,222,232,.6);box-shadow:0 26px 50px rgba(0,0,0,.5),0 0 36px rgba(1,222,232,.20)}
+.sub .p-social .p-sico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(2,9,13,.8);border:1px solid rgba(1,222,232,.45);box-shadow:0 0 18px rgba(1,222,232,.18)}
+.sub .p-social .p-sico svg{width:24px;height:24px}
+.sub .p-social b{color:var(--cream);font-size:15px}
+.sub .p-social small{color:var(--muted);font-size:13px}
+.sub .p-foot-h{color:var(--glow);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.sub .p-foot-nav{display:flex;flex-direction:column;gap:6px}
+.sub .p-foot-nav a{display:inline-flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;
+ text-decoration:none;color:var(--text);font-weight:600;font-size:15px;transition:.2s}
+.sub .p-foot-nav a img{width:19px;height:19px}
+.sub .p-foot-nav a:hover{color:var(--glow);background:rgba(1,222,232,.07)}
+.sub .p-foot-contact p{color:var(--muted);font-size:15px;margin-bottom:16px}
+.sub .p-mail{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:20px;text-decoration:none;
+ background:var(--card-grad);border:1px solid var(--card-border);box-shadow:var(--shadow-card);transition:.3s;margin-bottom:14px}
+.sub .p-mail:hover{border-color:rgba(1,222,232,.6)}
+.sub .p-mail img{width:40px;height:40px}
+.sub .p-mail b{display:block;color:var(--cream);font-size:16px}
+.sub .p-mail small{color:var(--muted);font-size:13px}
+.sub .p-foot-base{margin-top:38px;padding-top:22px;border-top:1px solid rgba(27,48,56,.7);
+ display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#7d9298;font-size:13.5px}
+.sub .p-foot-base a{color:var(--muted);text-decoration:none}
+.sub .p-foot-base a:hover{color:var(--glow)}
+
+@media(max-width:900px){.sub .p-foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ .sub .p-hero{padding-top:38px}
+ .sub .p-foot-grid{grid-template-columns:1fr}
+ .sub .p-btn{margin-left:0;width:100%;justify-content:center}
+ .sub .p-links a{padding:8px 12px;font-size:13.5px}
+ .sub .p-brand-tag{display:none}
+ .sub .p-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .sub *{transition:none!important;animation:none!important}
+ html{scroll-behavior:auto}
+}
