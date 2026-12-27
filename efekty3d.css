@@ -39,3 +39,28 @@ html.fx .fx-reveal.fx-in{opacity:1;transform:none}
  html.fx .fx-reveal{opacity:1;transform:none;transition:none}
  #fx-particles{display:none}
 }
+
+/* Jedno plynne tlo na calej stronie: bez pasow, szwow i granic sekcji.
+   Delikatna turkusowa poswiata rozplywa sie w ciemnej powierzchni marki,
+   naglowek jest przezroczysty, wiec nic nie odcina sie pod nim ostra linia. */
+html{background:#02090D}
+body,body.sub{background:
+ radial-gradient(1100px 640px at 82% -12%,rgba(1,222,232,.075),transparent 68%),
+ radial-gradient(900px 620px at -14% 38%,rgba(2,251,254,.04),transparent 66%),
+ radial-gradient(1000px 700px at 88% 104%,rgba(1,222,232,.05),transparent 68%),#02090D}
+.ambient,.sub .ambient{background:
+ repeating-linear-gradient(115deg,transparent 0 118px,rgba(1,222,232,.022) 118px 119px);
+ -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);
+ mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+header,.sub header.p-head{background:transparent!important;border-bottom:0!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.sub .p-hero::before{inset:-260px -14% auto;height:560px;
+ background:radial-gradient(680px 340px at 20% 0,rgba(2,251,254,.07),transparent 70%),
+ radial-gradient(560px 320px at 88% 6%,rgba(1,222,232,.055),transparent 70%)}
+section{border-top:0!important;background:
+ radial-gradient(820px 460px at 88% -10%,rgba(1,222,232,.04),transparent 68%),
+ radial-gradient(700px 440px at -10% 112%,rgba(2,251,254,.03),transparent 66%)}
+section::before{display:none!important}
+section::after{background:repeating-linear-gradient(115deg,transparent 0 118px,rgba(1,222,232,.02) 118px 119px)}
+footer,.sub footer.p-foot{border-top:0!important;background:
+ radial-gradient(900px 520px at 84% -14%,rgba(1,222,232,.045),transparent 68%)}
