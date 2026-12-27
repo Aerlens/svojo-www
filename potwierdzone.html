@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-VtdK1XUyHQonImWEkn6kUf89gwYhLnRkpruX6rEhGDw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://svojo-api.svojo.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-U1vuy0ioVMd+IQK2/4MEfgEWqPVLFwm3t00CpZlleKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://svojo-api.svojo.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#02090D">
 <title>Adres potwierdzony | Svojo</title>
 <meta name="description" content="Potwierdzenie zapisu na listę premierową albo zgłoszenia do testów beta Svojo.">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261227a">
+<link rel="stylesheet" href="style.css?v=20261227b">
 <link rel="canonical" href="https://svojo.pl/potwierdzone.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -41,7 +41,7 @@
   var links = document.getElementById('confirm-links');
   if (status === 'ok' && cel === 'beta') {
     title.textContent = 'Zgłoszenie do testów beta potwierdzone';
-    text.textContent = 'Dziękujemy. Twoje zgłoszenie do testów beta Svojo jest potwierdzone. Odezwiemy się do wybranych rodzin — zgłoszenie nie gwarantuje miejsca w testach.';
+    text.textContent = 'Dziękujemy. Twoje zgłoszenie do testów beta Svojo jest potwierdzone. Odezwiemy się do wybranych rodzin. Zgłoszenie nie gwarantuje miejsca w testach.';
     links.innerHTML = '<a href="./">Wróć na stronę główną →</a>';
   } else if (status === 'ok') {
     title.textContent = 'Zapis potwierdzony';
