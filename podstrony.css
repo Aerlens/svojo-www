@@ -154,3 +154,17 @@ body.sub{overflow-x:clip;background:
 .sub .p-brand-logo{width:74px;height:auto;flex:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 .sub .p-nav{padding-top:8px;padding-bottom:8px}
 @media(max-width:560px){.sub .p-brand-logo{width:62px}.sub .p-nav{padding-top:6px;padding-bottom:6px}}
+
+
+/* 29.12.2026 wieczór: logo bliżej środka z poświatą lampy, ostra stopka */
+@media(min-width:1101px){
+  .sub .p-brand{margin-left:clamp(28px,4vw,64px);position:relative;isolation:isolate}
+  .sub .p-brand::before{content:"";position:absolute;left:50%;top:46%;width:260px;height:190px;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse 50% 50% at 50% 42%,rgba(2,251,254,.34),rgba(1,222,232,.16) 42%,rgba(1,222,232,.05) 64%,transparent 74%);filter:blur(6px)}
+  .sub .p-brand::after{content:"";position:absolute;left:50%;top:-14px;width:150px;height:120px;transform:translateX(-50%);z-index:-1;pointer-events:none;
+    background:conic-gradient(from 180deg at 50% 0%,transparent 42%,rgba(2,251,254,.20) 50%,transparent 58%);filter:blur(8px)}
+  .sub .p-brand-logo{width:98px;filter:drop-shadow(0 0 14px rgba(2,251,254,.35)) drop-shadow(0 8px 20px rgba(0,0,0,.55))}
+  .sub .p-foot-logo{width:152px}
+}
+@media(max-width:560px){.sub .p-foot-logo{width:128px}}
+.sub .p-brand-logo,.sub .p-foot-logo{opacity:1}

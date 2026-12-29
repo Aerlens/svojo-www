@@ -1692,3 +1692,37 @@ html body .proof-item b,html body .proof-item span{overflow-wrap:normal;word-bre
   html body .brand-logo{width:62px}
   html body .nav{padding:6px 0}
 }
+
+
+/* 29.12.2026 wieczór: pasek dowodu bez ściskania, logo bliżej środka z poświatą lampy, ostra stopka */
+html body .proof-wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+html body .proof-item>div{min-width:0}
+html body .proof-item b{white-space:normal}
+@media(max-width:1100px){
+  html body .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .proof-item:nth-child(3){border-left:none}
+  html body .proof-item:nth-child(n+3){border-top:1px solid rgba(27,48,56,.85)}
+}
+@media(min-width:701px) and (max-width:1100px){
+  html body .proof-item{padding:24px 28px;gap:16px}
+  html body .proof-item b{font-size:17px}
+  html body .proof-item span{font-size:13px}
+}
+@media(min-width:1101px){
+  html body .proof-item{padding:24px 20px;gap:13px}
+  html body .proof-item b{font-size:16.5px}
+  html body .proof-item span{font-size:12.5px}
+  html body .brand{margin-left:clamp(28px,4vw,64px);position:relative;isolation:isolate}
+  html body .brand::before{content:"";position:absolute;left:50%;top:46%;width:260px;height:190px;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse 50% 50% at 50% 42%,rgba(2,251,254,.34),rgba(1,222,232,.16) 42%,rgba(1,222,232,.05) 64%,transparent 74%);filter:blur(6px)}
+  html body .brand::after{content:"";position:absolute;left:50%;top:-14px;width:150px;height:120px;transform:translateX(-50%);z-index:-1;pointer-events:none;
+    background:conic-gradient(from 180deg at 50% 0%,transparent 42%,rgba(2,251,254,.20) 50%,transparent 58%);filter:blur(8px)}
+  html body .brand-logo{width:98px;filter:drop-shadow(0 0 14px rgba(2,251,254,.35)) drop-shadow(0 8px 20px rgba(0,0,0,.55))}
+  html body .foot-logo{width:152px}
+}
+@media(max-width:560px){
+  html body .proof-wrap{width:calc(100% - 32px)}
+  html body .foot-logo{width:128px}
+}
+html body .hero .proof-wrap{display:block}
+html body .brand-logo,html body .foot-logo,html body .beta-logo{opacity:1}
