@@ -149,3 +149,8 @@ body.sub{overflow-x:clip;background:
  .sub *{transition:none!important;animation:none!important}
  html{scroll-behavior:auto}
 }
+
+/* 29.12.2026: oryginalne logo w nagłówku podstron */
+.sub .p-brand-logo{width:74px;height:auto;flex:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.sub .p-nav{padding-top:8px;padding-bottom:8px}
+@media(max-width:560px){.sub .p-brand-logo{width:62px}.sub .p-nav{padding-top:6px;padding-bottom:6px}}
