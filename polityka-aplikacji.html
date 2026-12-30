@@ -61,10 +61,10 @@
 <li><b>Profile domowników:</b> nazwa albo imię profilu, wiek, płeć, wzrost, waga, aktywność, cel żywieniowy i porcje. Dane dziecka wpisuje jego rodzic albo opiekun prawny. Dla dzieci poniżej 3 lat przetwarzamy wyłącznie informacje o alergiach potrzebne do filtrowania dań, bez kalorii, porcji i celu masy. Dla osób poniżej 18 lat nie prowadzimy celu odchudzania ani dziennika wagi.</li>
 <li><b>Dane zdrowotne:</b> alergie, diety, choroby, ciąża i inne ograniczenia żywieniowe, które sam podasz, oraz dziennik wagi. To dane szczególnej kategorii w rozumieniu RODO.</li>
 <li><b>Planowanie:</b> plany posiłków, wybrane dania, spiżarnia, lista zakupów, ustawienia gospodarstwa i zaproszenia do gospodarstwa.</li>
-<li><b>Subskrypcja:</b> status planu, okres rozliczeniowy i identyfikator transakcji ze sklepu. Dane karty płatniczej przetwarza Google Play albo App Store, my ich nie otrzymujemy ani nie przechowujemy.</li>
+<li><b>Subskrypcja:</b> status planu, okres rozliczeniowy i identyfikator transakcji ze sklepu. Dane karty płatniczej przetwarza sklep, w którym kupisz subskrypcję, obecnie Google Play, a po uruchomieniu wersji iOS także App Store. My ich nie otrzymujemy ani nie przechowujemy.</li>
 <li><b>Zgłoszenia i korespondencja:</b> treść zgłoszeń z funkcji „Zgłoś uwagę”, adres e-mail i historia korespondencji z pomocą.</li>
 <li><b>Dane techniczne:</b> typ urządzenia i systemu, wersja aplikacji, logi błędów i bezpieczeństwa oraz adres IP przetwarzany przy połączeniach z serwerem.</li>
-<li><b>Analityka:</b> tylko jeżeli włączysz ją dobrowolnie w ustawieniach aplikacji. Domyślnie jest wyłączona. Obejmuje zagregowane informacje o korzystaniu z funkcji aplikacji, bez danych zdrowotnych. Zgodę możesz wycofać w każdej chwili w ustawieniach.</li>
+<li><b>Analityka:</b> tylko jeżeli włączysz ją dobrowolnie w ustawieniach aplikacji. Domyślnie jest wyłączona. Obejmuje informacje o korzystaniu z funkcji aplikacji, które mogą być powiązane z identyfikatorem konta, bez danych zdrowotnych. Zgodę możesz wycofać w każdej chwili w ustawieniach.</li>
 </ul>
 
 <h2>Po co i na jakiej podstawie</h2>
@@ -79,8 +79,8 @@
 <p>Podanie danych konta jest potrzebne do zawarcia umowy. Podanie danych zdrowotnych jest dobrowolne, ale bez nich nie dopasujemy planu do alergii, diety ani choroby. Nie sprzedajemy danych i nie wykorzystujemy danych zdrowotnych do reklamy. Nie podejmujemy decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywoływałyby skutki prawne albo w podobny sposób istotnie na Ciebie wpływały. Dopasowanie dań do wybranych ograniczeń możesz w każdej chwili zmienić w ustawieniach profilu.</p>
 
 <h2>Zgody dorosłych, zdrowie i dzieci</h2>
-<p>Każdy dorosły domownik ma własne konto i sam wyraża zgodę na przetwarzanie swoich danych, w tym danych zdrowotnych. Dane zdrowotne profilu mają być widoczne tylko dla właściciela profilu, a wspólny plan pokazuje pozostałym członkom gospodarstwa tylko to, co jest potrzebne do wspólnego gotowania, na przykład porcje i wykluczone składniki bez nazw chorób.</p>
-<p>Uczciwy status na dziś: model zgód opisany powyżej jest przygotowany i wdrażany, ale do czasu włączenia go w wersji aplikacji udostępnionej testerom dane zdrowotne wpisane do profilu mogą być widoczne dla pozostałych członków tego samego gospodarstwa. Do tego czasu wpisuj tylko dane, które mogą widzieć członkowie Twojego gospodarstwa. Testy beta z rodzinami spoza naszego kręgu rozpoczną się dopiero po włączeniu tego modelu. Wycofanie zgody na dane zdrowotne usuwa te dane z serwera i wyłącza personalizację zdrowotną profilu.</p>
+<p>Uczciwy status na dziś: docelowy model zgód jest przygotowany i wdrażany, ale do czasu włączenia go w wersji aplikacji udostępnionej testerom dane zdrowotne wpisane do profilu mogą być widoczne dla pozostałych członków tego samego gospodarstwa. Do tego czasu wpisuj tylko dane, które mogą widzieć członkowie Twojego gospodarstwa. Testy beta z rodzinami spoza naszego kręgu rozpoczną się dopiero po włączeniu tego modelu.</p>
+<p>Po włączeniu modelu każdy dorosły domownik ma własne konto i sam wyraża zgodę na przetwarzanie swoich danych, w tym danych zdrowotnych. Dane zdrowotne profilu są wtedy widoczne tylko dla właściciela profilu, a wspólny plan pokazuje pozostałym członkom gospodarstwa tylko to, co jest potrzebne do wspólnego gotowania, na przykład porcje i wykluczone składniki bez nazw chorób. Osoba bez konta może być dodana wyłącznie nazwą albo pseudonimem i wielkością porcji, bez danych o zdrowiu. Wycofanie zgody na dane zdrowotne usuwa te dane z serwera i wyłącza personalizację zdrowotną profilu.</p>
 <p>Dane dziecka wpisuje rodzic albo opiekun prawny i to on wyraża zgody dotyczące dziecka. Gdy dziecko osiągnie wiek, w którym może samo wyrażać zgodę na usługi społeczeństwa informacyjnego, poprosimy je o własną zgodę, a po ukończeniu 18 lat o założenie własnego konta dorosłego.</p>
 
 <h2>Komu przekazujemy dane</h2>
@@ -93,7 +93,7 @@
 <li>GitHub: hosting strony svojo.pl i przechowywanie kodu aplikacji. Dane użytkowników aplikacji nie są publikowane w repozytoriach kodu.</li>
 <li>Expo: budowanie i aktualizacje aplikacji oraz infrastruktura powiadomień, jeżeli je włączysz.</li>
 <li>Google: logowanie przez konto Google, jeżeli wybierzesz taki sposób logowania, oraz Google Play obsługujący zakup subskrypcji. Logowanie Apple i App Store nie są obecnie aktywne; jeżeli uruchomimy wersję iOS, zaktualizujemy tę politykę przed rozpoczęciem przetwarzania.</li><li>Google Cloud Storage: szyfrowane kopie zapasowe w regionie Warszawa (UE), rotacja kopii 35 dni.</li>
-<li>Open Food Facts: baza produktów spożywczych. Do zapytań o produkt przekazujemy tylko dane potrzebne do tego zapytania, bez danych profilu i danych zdrowotnych.</li>
+<li>Open Food Facts: baza produktów spożywczych. Do zapytań o produkt przekazujemy tylko dane potrzebne do tego zapytania, w tym kod produktu i adres IP urządzenia wynikający z połączenia sieciowego, bez danych profilu i danych zdrowotnych.</li>
 </ul>
 <p>Usługi Sentry (raportowanie błędów) i RevenueCat (obsługa subskrypcji) nie są obecnie aktywne i nie przetwarzają Twoich danych. Jeżeli je uruchomimy, zaktualizujemy tę politykę przed rozpoczęciem przetwarzania i wskażemy zakres danych oraz podstawę prawną.</p>
 <p>Dane możemy też przekazać, gdy wymaga tego przepis prawa albo prawomocne żądanie uprawnionego organu.</p>
@@ -107,8 +107,8 @@
 <li>Nieaktywne konto możemy usunąć po 24 miesiącach braku aktywności, po wcześniejszym powiadomieniu e-mailem z co najmniej 30 dniowym wyprzedzeniem i możliwością eksportu danych.</li>
 <li>Po usunięciu konta dane znikają z systemów produkcyjnych, a w szyfrowanych kopiach zapasowych mogą pozostawać maksymalnie 35 dni, po czym są nadpisywane.</li>
 <li>Minimalny dowód udzielenia i wycofania zgód oraz dowód usunięcia konta: nie dłużej niż 5 lat, tylko w celu wykazania zgodności z prawem i obrony przed roszczeniami.</li>
-<li>Zgłoszenia, korespondencję i dokumentację reklamacji oraz rozliczeń przechowujemy przez okres wymagany przepisami prawa i przedawnienia roszczeń.</li>
-<li>Dane analityczne przechowujemy do wycofania zgody, a potem tylko w formie zagregowanej, która nie pozwala Cię zidentyfikować.</li>
+<li>Zgłoszenia przypisane do konta usuwamy przy usunięciu konta, chyba że musimy je zachować z przyczyn prawnych. Pozostałą korespondencję i dokumentację reklamacji oraz rozliczeń przechowujemy przez okres wymagany przepisami prawa i przedawnienia roszczeń.</li>
+<li>Dane analityczne przypisane do konta przechowujemy do wycofania zgody albo usunięcia konta, a potem tylko w formie zagregowanej, która nie pozwala Cię zidentyfikować.</li>
 <li>Logi techniczne i bezpieczeństwa przechowujemy tak długo, jak jest to potrzebne do wykrywania nadużyć i awarii, a potem je usuwamy albo anonimizujemy.</li>
 </ul>
 
@@ -119,10 +119,18 @@
 
 <h2>Bezpieczeństwo i zdrowie</h2>
 <p>Stosujemy środki techniczne i organizacyjne odpowiednie do ryzyka, w tym szyfrowanie transmisji, kontrolę dostępu do danych gospodarstw, szyfrowane kopie zapasowe i ograniczanie dostępu do danych tylko do osób, które go potrzebują. Żaden system nie daje jednak gwarancji całkowitego bezpieczeństwa.</p>
-<p>Svojo jest rodzinnym planerem posiłków. Nie jest wyrobem medycznym i nie diagnozuje, nie leczy, nie zapobiega ani nie łagodzi chorób. Kalorie, porcje i informacje o alergenach mają charakter szacunkowy i pomocniczy. Według bazy Svojo danie nie zawiera składników oznaczonych jako zawierające dany alergen. Skład i śladowe ilości mogą się różnić, a aplikacja nie uwzględnia kontaktu krzyżowego. Zawsze sprawdź etykietę produktu. Przy chorobie, ciąży, alergii, diecie dziecka albo wątpliwościach skonsultuj się z lekarzem lub dietetykiem i stosuj ich zalecenia zamiast wskazań aplikacji.</p>
+<p>Svojo jest rodzinnym planerem posiłków. Nie jest wyrobem medycznym i nie diagnozuje, nie leczy, nie zapobiega ani nie łagodzi chorób. Kalorie, porcje i informacje o alergenach mają charakter szacunkowy i pomocniczy. Według bazy Svojo danie nie zawiera składników oznaczonych jako zawierające dany alergen. Skład i śladowe ilości mogą się różnić, a aplikacja nie uwzględnia kontaktu krzyżowego. Zawsze sprawdź etykietę produktu. Przy chorobie, ciąży, alergii, diecie dziecka albo wątpliwościach skonsultuj się z lekarzem i stosuj jego zalecenia zamiast wskazań aplikacji.</p>
 
 <h2>Zmiany polityki</h2>
 <p>Jeżeli zmienimy tę politykę w istotny sposób, poinformujemy o tym w aplikacji i wiadomością e-mail z co najmniej 14 dniowym wyprzedzeniem. Zmiana nie działa wstecz. Jeżeli zmiana wymaga nowej zgody, poprosimy o nią osobno przed rozpoczęciem przetwarzania w nowym celu.</p>
+
+<h2>Powiązane dokumenty</h2>
+<ul>
+<li><a href="regulamin-aplikacji.html">Regulamin aplikacji Svojo</a></li>
+<li><a href="usun-konto.html">Usuwanie konta Svojo</a></li>
+<li><a href="regulamin.html">Regulamin strony svojo.pl</a></li>
+<li><a href="polityka-prywatnosci.html">Polityka prywatności strony</a></li>
+</ul>
     </div>
     <section class="p-beta">
       <img class="ic3d p-bico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="a6" alt="" aria-hidden="true" loading="lazy">
